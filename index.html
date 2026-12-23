@@ -7,16 +7,27 @@
     <title>Document</title>
 </head>
 <body>
+    <canvas id="canvas" width="screen" height="700"></canvas>
+    
     <h1>Audio Visualizer</h1>
     <input type="file" id="file" accept="audio/*">
     <button id="playButton">Play</button>
     <button id="pauseButton">Pause</button>
     <button id="restartButton">Restart</button>
-    <canvas id="canvas" width="900" height="700"></canvas>
     <br>
     <h2>Configure Settings</h2>
+    
     <label for="amplitudeSlider">Amplitude: </label>
-    <input type="range" id="amplitudeSlider">
+    <output for="amplitudeSlider" id="amplitudeOutput">1</output>
+    <input type="range" min=".1" max="10" step="0.1" id="amplitudeSlider" oninput="amplitudeOutput.value = this.value">
+
+    <label for="gapSlider">Gap Width: </label>
+    <output for="gapSlider" id="gapOutput">0</output>
+    <input type="range" min="0" max="20" step="1" id="gapSlider" value="0" oninput="gapOutput.value = this.value">
+
+    <label for="hueOffsetSlider">Hue Offset:</label>
+    <output for="hueOffsetSlider" id="hueOffsetOutput">0</output>
+    <input type="range" min="0" max="360" step="1" id="hueOffsetSlider" value="0" oninput="hueOffsetOutput.value = this.value">
     <script src="script.js"></script>
 </body>
 </html>
